@@ -1,3 +1,4 @@
+
 import { AccentColorKey, PortfolioData } from '../types/portfolio';
 
 export const ACCENT_PALETTES: Record<
@@ -55,18 +56,20 @@ export const ACCENT_PALETTES: Record<
   },
 };
 
+const ASSET_BASE = `${import.meta.env.BASE_URL}assets/`;
+
 export const PRESET_PORTFOLIO_IMAGES = [
   {
     label: 'Kueri BigQuery SQL (Bawaan)',
-    url: '/assets/dzakiyah/bigquery-proof.webp',
+    imageUrl: `${ASSET_BASE}dzakiyah/bigquery-proof.webp`,
   },
   {
     label: 'Regresi Data Panel Stata 17 (Bawaan)',
-    url: '/assets/dzakiyah/stata-proof.webp',
+    imageUrl: `${ASSET_BASE}dzakiyah/stata-proof.webp`,
   },
   {
     label: 'Google Sites Katalog UMKM (Bawaan)',
-    url: '/assets/dzakiyah/googlesites-proof.webp',
+    imageUrl: `${ASSET_BASE}dzakiyah/googlesites-proof.webp`,
   },
 ];
 
@@ -100,6 +103,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       instagram: '',
     },
   },
+
   stats: [
     {
       id: 'stat-1',
@@ -126,6 +130,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       context: 'Bersedia ditempatkan & relokasi',
     },
   ],
+
   education: [
     {
       id: 'edu-1',
@@ -142,6 +147,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       scoreLabel: 'Nilai Akhir: 90,06',
     },
   ],
+
   experiences: [
     {
       id: 'exp-1',
@@ -238,6 +244,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       photoCaption: '',
     },
   ],
+
   projects: [
     {
       id: 'proof-bigquery',
@@ -255,13 +262,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'The Classic Deluxe Pizza menempati peringkat pertama dengan 2.453 unit, diikuti Barbecue Chicken (2.432) dan Hawaiian (2.422).',
       ],
       tools: ['BigQuery', 'SQL', 'Persiapan Data'],
-      imageUrl: '/assets/dzakiyah/bigquery-proof.webp',
+      imageUrl: `${ASSET_BASE}dzakiyah/bigquery-proof.webp`,
       imageFit: 'contain',
       fallbackKind: 'bigquery',
       fileHint: 'Tangkapan layar hasil eksekusi kueri Google BigQuery yang disertakan dalam portofolio.',
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-stata',
       badge: '02 · Stata 17',
@@ -278,13 +286,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Melanjutkan estimasi dengan metode robust dan GLS untuk menangani permasalahan pada model.',
       ],
       tools: ['Stata 17', 'Ekonometrika', 'Regresi Data Panel'],
-      imageUrl: '/assets/dzakiyah/stata-proof.webp',
+      imageUrl: `${ASSET_BASE}dzakiyah/stata-proof.webp`,
       imageFit: 'contain',
       fallbackKind: 'stata',
       fileHint: 'Tangkapan layar hasil pengolahan data dan pemilihan model regresi panel menggunakan Stata 17.',
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-googlesites',
       badge: '03 · Google Sites',
@@ -301,13 +310,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Menyajikan informasi secara visual guna membantu pengunjung mengenal dan mendukung pelaku UMKM lokal.',
       ],
       tools: ['Google Sites', 'Penyajian Cerita Data'],
-      imageUrl: '/assets/dzakiyah/googlesites-proof.webp',
+      imageUrl: `${ASSET_BASE}dzakiyah/googlesites-proof.webp`,
       imageFit: 'cover',
       fallbackKind: 'googlesites',
       fileHint: 'Tangkapan layar situs web Katalog UMKM Dusun Padukan pada Google Sites.',
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-eviews',
       badge: '04 · EViews 13',
@@ -331,6 +341,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-arcgis',
       badge: '05 · ArcGIS',
@@ -347,13 +358,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Menunjukkan sebaran intensitas curah hujan yang lebih tinggi di bagian barat serta timur laut dan cenderung rendah di wilayah selatan.',
       ],
       tools: ['ArcGIS', 'Pemetaan Tematik', 'Analisis Spasial'],
-      imageUrl: '/assets/aistudio/PETA_CURAH_HUJAN_MALANG_2025_e741d716.jpg',
+      imageUrl: `${ASSET_BASE}aistudio/PETA_CURAH_HUJAN_MALANG_2025_e741d716.jpg`,
       imageFit: 'contain',
       fallbackKind: 'generic',
       fileHint: 'Peta Curah Hujan Malang Tahun 2025 hasil olahan ArcGIS pada skala 1:89.401.',
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-spss',
       badge: '06 · SPSS',
@@ -370,7 +382,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Uji multikolinearitas menunjukkan seluruh variabel memiliki Tolerance > 0,10 (0,191; 0,195; 0,949) dan VIF < 10 (5,246; 5,141; 1,053), menandakan model bebas multikolinearitas.',
       ],
       tools: ['IBM SPSS', 'Regresi Linear Berganda', 'Uji Multikolinearitas'],
-      imageUrl: '/assets/aistudio/image_405f0985.png',
+      imageUrl: `${ASSET_BASE}aistudio/image_405f0985.png`,
       imageFit: 'contain',
       fallbackKind: 'generic',
       fileHint: 'Tabel output Coefficients regresi linear berganda pada IBM SPSS (variabel dependen: Harga Saham).',
@@ -378,7 +390,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       featured: false,
     },
   ],
+
   gallery: [],
+
   skillGroups: [
     {
       id: 'sg-1',
@@ -426,11 +440,13 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       ],
     },
   ],
+
   skillHighlight: {
     badge: '',
     title: '',
     description: '',
   },
+
   certifications: [
     {
       id: 'cert-1',
@@ -457,6 +473,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Debit dan kredit, jurnal umum, buku besar, neraca saldo, laporan laba rugi, neraca, dan pencatatan transaksi.',
     },
   ],
+
   theme: {
     mode: 'light',
     accent: 'ochre',
