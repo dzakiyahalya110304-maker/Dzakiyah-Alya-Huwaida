@@ -1,4 +1,9 @@
-export type AccentColorKey = 'ochre' | 'cobalt' | 'cinnabar' | 'emerald';
+```typescript
+export type AccentColorKey =
+  | 'ochre'
+  | 'cobalt'
+  | 'cinnabar'
+  | 'emerald';
 
 export type ImageFitMode = 'cover' | 'contain';
 
@@ -58,7 +63,15 @@ export interface ExperienceItem {
   photoCaption: string;
 }
 
-export type FallbackKind = 'bigquery' | 'stata' | 'googlesites' | 'eviews' | 'generic';
+// Jenis fallback gambar proyek
+export type FallbackKind =
+  | 'bigquery'
+  | 'stata'
+  | 'googlesites'
+  | 'eviews'
+  | 'arcgis'
+  | 'spss'
+  | 'generic';
 
 export interface ProjectItem {
   id: string;
@@ -134,3 +147,4 @@ export type EditorTab =
   | 'gallery'
   | 'skills'
   | 'theme';
+```
