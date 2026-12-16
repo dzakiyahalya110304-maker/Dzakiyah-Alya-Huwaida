@@ -14,7 +14,7 @@ export const ProofFallback: React.FC<ProofFallbackProps> = ({
   title,
   className = '',
 }) => {
-  const containerClass = `w-full h-full p-4 sm:p-5 flex flex-col justify-between ${className}`;
+  const containerClass = 'w-full h-full p-4 sm:p-5 flex flex-col justify-between ' + className;
 
   if (kind === 'eviews') {
     return (
