@@ -262,7 +262,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'The Classic Deluxe Pizza menempati peringkat pertama dengan 2.453 unit, diikuti Barbecue Chicken (2.432) dan Hawaiian (2.422).',
       ],
       tools: ['BigQuery', 'SQL', 'Persiapan Data'],
-     imageUrl: `${import.meta.env.BASE_URL}assets/dzakiyah/bigquery-proof.webp`,
+     imageUrl: `${import.meta.env.BASE_URL}public/assets/dzakiyah/bigquery-proof.webp,
       imageFit: 'contain',
       fallbackKind: 'bigquery',
       fileHint: 'Tangkapan layar hasil eksekusi kueri Google BigQuery yang disertakan dalam portofolio.',
