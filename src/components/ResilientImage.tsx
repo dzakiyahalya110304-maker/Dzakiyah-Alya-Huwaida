@@ -1,3 +1,4 @@
+```tsx
 import React, { useEffect, useState } from 'react';
 import { ImageOff } from 'lucide-react';
 
@@ -26,13 +27,18 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     if (fallbackElement) {
       return <>{fallbackElement}</>;
     }
+
     return (
       <div
         role="img"
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 p-6 text-center ${className}`}
       >
-        <ImageOff className="w-6 h-6 mb-2 opacity-60" strokeWidth={1.5} />
+        <ImageOff
+          className="w-6 h-6 mb-2 opacity-60"
+          strokeWidth={1.5}
+        />
+
         <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300 max-w-[24ch] truncate">
           {fallbackTitle || alt || 'Visual Portofolio'}
         </span>
@@ -44,9 +50,12 @@ export const ResilientImage: React.FC<ResilientImageProps> = ({
     <img
       src={src}
       alt={alt}
+      loading="lazy"
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
     />
   );
 };
+```
