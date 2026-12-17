@@ -1,181 +1,196 @@
-```tsx
+
 import React from 'react';
-import { ImageOff } from 'lucide-react';
-import { FallbackKind } from '../types/portfolio';
+import {
+  Database,
+  BarChart3,
+  Globe,
+  TrendingUp,
+  Map,
+  Calculator,
+  Image as ImageIcon,
+} from 'lucide-react';
+
+import type { FallbackKind } from '../types/portfolio';
 
 interface ProofFallbackProps {
   kind?: FallbackKind;
-  title: string;
-  className?: string;
+  containerClass?: string;
 }
+
+const FALLBACK_CONFIG: Record<
+  FallbackKind,
+  {
+    title: string;
+    subtitle: string;
+    icon: React.ElementType;
+    code: string[];
+  }
+> = {
+  bigquery: {
+    title: 'Google BigQuery',
+    subtitle: 'SQL Data Analytics',
+    icon: Database,
+    code: [
+      'SELECT',
+      '  pizza_name,',
+      '  SUM(quantity) AS total_quantity',
+      'FROM sales',
+      'GROUP BY pizza_name',
+      'ORDER BY total_quantity DESC;',
+    ],
+  },
+
+  stata: {
+    title: 'Stata 17',
+    subtitle: 'Panel Data Regression',
+    icon: TrendingUp,
+    code: [
+      'xtset id year',
+      'xtreg Y X1 X2 X3, fe',
+      'estimates store FEM',
+      'hausman FEM REM',
+      'vif',
+      'reg Y X1 X2 X3, robust',
+    ],
+  },
+
+  googlesites: {
+    title: 'Google Sites',
+    subtitle: 'Katalog UMKM Dusun Padukan',
+    icon: Globe,
+    code: [
+      'KATALOG UMKM',
+      'Dusun Padukan',
+      'Direktori Usaha Masyarakat',
+      'Produk Lokal',
+      'Informasi UMKM',
+      'Potensi Ekonomi Desa',
+    ],
+  },
+
+  eviews: {
+    title: 'EViews 13',
+    subtitle: 'Econometric Analysis',
+    icon: BarChart3,
+    code: [
+      'equation eq01.ls Y C X1 X2 X3',
+      'eq01.makeresids resid',
+      'freeze(table01) eq01.output',
+      'show eq01',
+    ],
+  },
+
+  arcgis: {
+    title: 'ArcGIS',
+    subtitle: 'Spatial Mapping & Analysis',
+    icon: Map,
+    code: [
+      'PROJECT: MALANG 2025',
+      'THEMATIC RAINFALL MAP',
+      '01. VERY LOW',
+      '02. LOW',
+      '03. HIGH',
+      '04. VERY HIGH',
+      'SPATIAL ANALYSIS',
+    ],
+  },
+
+  spss: {
+    title: 'IBM SPSS Statistics',
+    subtitle: 'Multiple Linear Regression',
+    icon: Calculator,
+    code: [
+      'REGRESSION',
+      ' /DEPENDENT Y',
+      ' /METHOD=ENTER X1 X2 X3.',
+      'COEFFICIENTS',
+      'TOLERANCE & VIF',
+      'MODEL SUMMARY',
+    ],
+  },
+
+  generic: {
+    title: 'Project Preview',
+    subtitle: 'Portfolio Documentation',
+    icon: ImageIcon,
+    code: [
+      'PROJECT DOCUMENTATION',
+      'Analysis & Research',
+      'Data Processing',
+      'Visualization',
+      'Final Results',
+    ],
+  },
+};
 
 export const ProofFallback: React.FC<ProofFallbackProps> = ({
   kind = 'generic',
-  title,
-  className = '',
+  containerClass = '',
 }) => {
-  const containerClass = 'w-full h-full p-4 sm:p-5 flex flex-col justify-between ' + className;
-
-  if (kind === 'eviews') {
-    return (
-      <div className={`${containerClass} bg-slate-900 text-slate-200 font-mono text-xs`}>
-        <div className="border-b border-slate-700 pb-2 font-semibold text-white">
-          EViews 13 · Equation &amp; Runtun Waktu
-        </div>
-        <pre className="text-[11px] leading-relaxed text-amber-200 overflow-x-auto my-auto py-2">
-{`Dependent Variable: GRDP_GROWTH
-Method: Least Squares
-
-Variable      Coefficient   Std. Error
-C                1.842105     0.410211
-INVESTMENT       0.314520     0.068410
-INFLATION       -0.219408     0.075120`}
-        </pre>
-        <div className="border-t border-slate-700 pt-2 text-emerald-400">
-          F-statistic: 64.28
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === 'stata') {
-    return (
-      <div className={`${containerClass} bg-slate-950 text-slate-200 font-mono text-xs`}>
-        <div className="border-b border-slate-800 pb-2 font-semibold text-white">
-          Stata 17 · Regresi Data Panel
-        </div>
-        <pre className="text-[11px] leading-relaxed text-emerald-300 overflow-x-auto my-auto py-2">
-{`. xtreg poverty_rate ln_grdp edu_index infra_spend, fe robust
-
-Variable    | Coef.    Std. Err.     t
-------------+---------------------------
-ln_grdp     | -2.4182    0.5120    -4.72
-edu_index   | -0.3891    0.0945    -4.12
-infra_spend | -0.1420    0.0481    -2.95`}
-        </pre>
-        <div className="border-t border-slate-800 pt-2 text-emerald-400">
-          Model Efek Tetap
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === 'bigquery') {
-    return (
-      <div className={`${containerClass} bg-[#090E1A] text-slate-200 font-mono text-xs`}>
-        <div className="border-b border-slate-800 pb-2 font-semibold text-white">
-          Google Cloud BigQuery · SQL
-        </div>
-        <pre className="text-[11px] leading-relaxed text-sky-300 overflow-x-auto my-auto py-2">
-{`SELECT
-  A.pizza_name,
-  SUM(A.quantity) AS total_quantity
-FROM \`pizza_sales.order_details\` AS A
-GROUP BY A.pizza_name
-ORDER BY total_quantity DESC;`}
-        </pre>
-        <div className="border-t border-slate-800 pt-2 text-emerald-400">
-          Kueri selesai
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === 'googlesites') {
-    return (
-      <div className={`${containerClass} bg-slate-50 text-slate-900`}>
-        <div className="border-b border-slate-200 pb-2 text-xs font-bold">
-          Google Sites · Katalog UMKM Dusun Padukan
-        </div>
-        <div className="my-auto space-y-2">
-          <p className="text-sm font-bold">
-            Katalog UMKM Dusun Padukan
-          </p>
-          <p className="text-xs text-slate-600">
-            Halaman beranda, navigasi direktori, dan profil usaha mikro lokal.
-          </p>
-        </div>
-        <div className="border-t border-slate-200 pt-2 text-[11px] text-slate-500">
-          sites.google.com
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === 'arcgis') {
-    return (
-      <div className={`${containerClass} bg-slate-950 text-slate-100`}>
-        <div className="border-b border-slate-700 pb-2 text-xs font-bold">
-          ArcGIS · Analisis Spasial
-        </div>
-        <div className="my-auto space-y-3">
-          <div className="grid grid-cols-3 gap-2">
-            <div className="h-14 rounded bg-emerald-900 border border-emerald-700 flex items-center justify-center text-xs">
-              Zona 1
-            </div>
-            <div className="h-14 rounded bg-emerald-700 border border-emerald-500 flex items-center justify-center text-xs">
-              Zona 2
-            </div>
-            <div className="h-14 rounded bg-amber-700 border border-amber-500 flex items-center justify-center text-xs">
-              Zona 3
-            </div>
-          </div>
-          <p className="text-sm font-semibold">
-            Peta dan Visualisasi Geospasial
-          </p>
-          <p className="text-xs text-slate-400">
-            Pemetaan wilayah, pengolahan data spasial, dan analisis geografis menggunakan ArcGIS.
-          </p>
-        </div>
-        <div className="border-t border-slate-700 pt-2 text-[11px] text-slate-400">
-          GIS · Spatial Analysis
-        </div>
-      </div>
-    );
-  }
-
-  if (kind === 'spss') {
-    return (
-      <div className={`${containerClass} bg-slate-950 text-slate-100 font-mono text-xs`}>
-        <div className="border-b border-slate-700 pb-2 font-semibold text-white">
-          IBM SPSS Statistics
-        </div>
-        <pre className="text-[11px] leading-relaxed text-sky-300 overflow-x-auto my-auto py-2">
-{`DESCRIPTIVE STATISTICS
-
-Variable       N       Mean      Std. Dev.
--------------------------------------------
-Variable 1     100     45.32       8.421
-Variable 2     100     52.18       9.315
-Variable 3     100     61.45       7.824
-
-CORRELATIONS
-
-Pearson Correlation
-Sig. (2-tailed)
-N = 100`}
-        </pre>
-        <div className="border-t border-slate-700 pt-2 text-emerald-400">
-          SPSS Output · Statistical Analysis
-        </div>
-      </div>
-    );
-  }
+  const config = FALLBACK_CONFIG[kind] ?? FALLBACK_CONFIG.generic;
+  const Icon = config.icon;
 
   return (
     <div
-      role="img"
-      aria-label={title}
-      className={`w-full h-full flex flex-col items-center justify-center bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 p-6 text-center ${className}`}
+      className={`${containerClass} relative flex min-h-[220px] w-full items-center justify-center overflow-hidden rounded-xl bg-slate-950 p-5 text-slate-200`}
     >
-      <ImageOff
-        className="w-6 h-6 mb-2 opacity-60"
-        strokeWidth={1.5}
-      />
-      <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300 max-w-[28ch] line-clamp-2">
-        {title || 'Belum ada foto'}
-      </span>
+      <div className="absolute inset-0 opacity-20">
+        <div
+          className="h-full w-full"
+          style={{
+            backgroundImage:
+              'linear-gradient(rgba(148,163,184,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.15) 1px, transparent 1px)',
+            backgroundSize: '24px 24px',
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 w-full max-w-md">
+        <div className="mb-5 flex items-center gap-3">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-500/15 text-amber-400">
+            <Icon size={23} />
+          </div>
+
+          <div>
+            <h3 className="text-base font-bold text-white">
+              {config.title}
+            </h3>
+            <p className="text-xs text-slate-400">
+              {config.subtitle}
+            </p>
+          </div>
+        </div>
+
+        <div className="overflow-hidden rounded-lg border border-slate-700 bg-slate-900/90 shadow-xl">
+          <div className="flex items-center gap-1.5 border-b border-slate-700 px-3 py-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
+            <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
+            <span className="ml-2 text-[10px] text-slate-500">
+              project-preview
+            </span>
+          </div>
+
+          <div className="space-y-2 p-4 font-mono text-xs">
+            {config.code.map((line, index) => (
+              <div key={index} className="flex gap-3">
+                <span className="w-4 shrink-0 text-right text-slate-600">
+                  {index + 1}
+                </span>
+                <span className="break-all text-emerald-300">
+                  {line}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-3 text-center text-[10px] tracking-wider text-slate-500">
+          PROJECT DOCUMENTATION
+        </p>
+      </div>
     </div>
   );
 };
-```
+
+export default ProofFallback;
