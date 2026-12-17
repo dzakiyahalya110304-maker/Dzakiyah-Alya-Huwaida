@@ -1,60 +1,62 @@
-```tsx
-import React, { useEffect, useState } from 'react';
-import { ImageOff } from 'lucide-react';
+
+import React, { useState } from 'react';
+import type { ImageFitMode, FallbackKind } from '../types/portfolio';
+import { ProofFallback } from './ProofFallback';
 
 interface ResilientImageProps {
-  src: string;
-  alt: string;
+  src?: string;
+  alt?: string;
   className?: string;
-  fallbackTitle?: string;
-  fallbackElement?: React.ReactNode;
+  imageClassName?: string;
+  fit?: ImageFitMode;
+  fallbackKind?: FallbackKind;
+  containerClass?: string;
+  onClick?: () => void;
 }
 
 export const ResilientImage: React.FC<ResilientImageProps> = ({
   src,
-  alt,
+  alt = 'Project image',
   className = '',
-  fallbackTitle,
-  fallbackElement,
+  imageClassName = '',
+  fit = 'cover',
+  fallbackKind = 'generic',
+  containerClass = '',
+  onClick,
 }) => {
-  const [hasError, setHasError] = useState(false);
+  const [imageError, setImageError] = useState(false);
 
-  useEffect(() => {
-    setHasError(false);
-  }, [src]);
+  const imageFitClass =
+    fit === 'contain' ? 'object-contain' : 'object-cover';
 
-  if (!src || hasError) {
-    if (fallbackElement) {
-      return <>{fallbackElement}</>;
-    }
-
+  if (!src || imageError) {
     return (
       <div
-        role="img"
-        aria-label={alt}
-        className={'flex flex-col items-center justify-center bg-zinc-100 dark:bg-zinc-900 text-zinc-500 dark:text-zinc-400 p-6 text-center ' + className}
+        className={`${className} ${containerClass}`}
+        onClick={onClick}
       >
-        <ImageOff
-          className="w-6 h-6 mb-2 opacity-60"
-          strokeWidth={1.5}
+        <ProofFallback
+          kind={fallbackKind}
+          containerClass="h-full w-full"
         />
-        <span className="text-xs font-medium text-zinc-600 dark:text-zinc-300 max-w-[24ch] truncate">
-          {fallbackTitle || alt || 'Visual Portofolio'}
-        </span>
       </div>
     );
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => setHasError(true)}
-      className={className}
-    />
+    <div
+      className={`${className} ${containerClass} overflow-hidden`}
+      onClick={onClick}
+    >
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        onError={() => setImageError(true)}
+        className={`${imageClassName} ${imageFitClass} h-full w-full`}
+      />
+    </div>
   );
 };
-```
+
+export default ResilientImage;
