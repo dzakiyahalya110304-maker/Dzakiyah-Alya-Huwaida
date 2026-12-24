@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="627" height="623" viewBox="0 0 627 623">
+  <rect width="627" height="623" fill="#fff"/>
+  <rect x="0" y="0" width="627" height="39" fill="#d9eaf0"/>
+  <path d="M0 38.5H627" stroke="#777"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#222">
+    <g text-anchor="middle" font-size="15">
+      <text x="21" y="26">View</text><text x="65" y="26">Proc</text><text x="110" y="26">Object</text>
+      <text x="164" y="26">Print</text><text x="211" y="26">Name</text><text x="264" y="26">Freeze</text>
+      <text x="333" y="26">Estimate</text><text x="400" y="26">Forecast</text><text x="458" y="26">Stats</text><text x="503" y="26">Resids</text>
+    </g>
+    <g stroke="#78858a">
+      <path d="M1 14h42v24H1zM44 14h42v24H44zM87 14h51v24H87zM139 14h45v24h-45zM185 14h51v24h-51zM237 14h55v24h-55zM293 14h80v24h-80zM374 14h59v24h-59zM434 14h43v24h-43zM478 14h53v24h-53z"/>
+    </g>
+    <text x="11" y="67">Dependent Variable: <tspan font-weight="bold">KETIMPANGAN</tspan></text>
+    <text x="11" y="89">Method: Panel Least Squares</text>
+    <text x="11" y="111">Date: 12/24/26  Time: 15:40</text>
+    <text x="11" y="133">Sample: 2017 2024</text>
+    <text x="11" y="155">Periods included: 8</text>
+    <text x="11" y="177">Cross-sections included: 7</text>
+    <text x="11" y="199">Total panel (balanced) observations: 56</text>
+
+    <path d="M10 214H612M10 218H612M10 259H612M10 263H612" stroke="#222" stroke-width="1"/>
+    <g text-anchor="middle" font-weight="bold">
+      <text x="137" y="244">Variable</text><text x="258" y="244">Coefficient</text>
+      <text x="369" y="244">Std. Error</text><text x="473" y="244">t-Statistic</text><text x="580" y="244">Prob.</text>
+    </g>
+    <g font-size="16">
+      <text x="97" y="287">C</text><text x="220" y="287">0.851256</text><text x="329" y="287">0.404144</text><text x="441" y="287">2.106319</text><text x="558" y="287">0.0405</text>
+      <text x="85" y="309">DAU</text><text x="212" y="309">-7.81E-08</text><text x="329" y="309">3.90E-07</text><text x="441" y="309">-0.200102</text><text x="558" y="309">0.8423</text>
+      <text x="85" y="331">PMA</text><text x="212" y="331">-7.51E-07</text><text x="329" y="331">2.77E-07</text><text x="441" y="331">-2.709134</text><text x="558" y="331">0.0094</text>
+    </g>
+
+    <path d="M10 347H612M10 351H612" stroke="#222"/>
+    <rect x="519" y="357" width="91" height="22" fill="#e1f2f8"/>
+    <text x="317" y="375" text-anchor="middle" font-weight="bold">Effects Specification</text>
+    <path d="M10 391H612M10 395H612" stroke="#222"/>
+    <text x="11" y="419">Cross-section fixed (dummy variables)</text>
+    <path d="M10 434H612M10 438H612" stroke="#222"/>
+
+    <g>
+      <text x="11" y="463">R-squared</text><text x="221" y="463">0.822071</text>
+      <text x="321" y="463">Mean dependent var</text><text x="527" y="463">0.639195</text>
+      <text x="11" y="485">Adjusted R-squared</text><text x="221" y="485">0.791785</text>
+      <text x="321" y="485">S.D. dependent var</text><text x="527" y="485">0.742962</text>
+      <text x="11" y="507">S.E. of regression</text><text x="221" y="507">0.339017</text>
+      <text x="321" y="507">Akaike info criterion</text><text x="527" y="507">0.820694</text>
+      <text x="11" y="529">Sum squared resid</text><text x="221" y="529">5.401840</text>
+      <text x="321" y="529">Schwarz criterion</text><text x="527" y="529">1.146196</text>
+      <text x="11" y="551">Log likelihood</text><text x="221" y="551">-13.97942</text>
+      <text x="321" y="551">Hannan-Quinn criter.</text><text x="527" y="551">0.946890</text>
+      <text x="11" y="573">F-statistic</text><text x="221" y="573">27.14382</text>
+      <text x="321" y="573">Durbin-Watson stat</text><text x="527" y="573">0.891735</text>
+      <text x="11" y="595">Prob(F-statistic)</text><text x="221" y="595">0.000000</text>
+    </g>
+    <path d="M10 610H612M10 614H612" stroke="#222"/>
+  </g>
+</svg>

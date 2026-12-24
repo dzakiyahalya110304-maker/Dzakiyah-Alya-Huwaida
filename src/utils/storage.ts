@@ -45,6 +45,15 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
     ? candidate.projects
     : DEFAULT_PORTFOLIO_DATA.projects;
 
+  const eviewsDefault = DEFAULT_PORTFOLIO_DATA.projects.find((p) => p.id === 'proof-eviews');
+  if (eviewsDefault) {
+    mergedProjects = mergedProjects.map((project) =>
+      project.id === 'proof-eviews' && !project.imageUrl
+        ? { ...project, imageUrl: eviewsDefault.imageUrl }
+        : project,
+    );
+  }
+
   const arcgisDefault = DEFAULT_PORTFOLIO_DATA.projects.find((p) => p.id === 'proof-arcgis');
   if (arcgisDefault && !mergedProjects.some((p) => p.id === 'proof-arcgis')) {
     let dismissed = false;
