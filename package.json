@@ -1,4 +1,3 @@
-
 {
   "name": "dzakiyah-portfolio",
   "private": true,
@@ -14,8 +13,8 @@
     "react-dom": "^19.0.0",
     "lucide-react": "^0.468.0"
   },
-"devDependencies": {
-  "@tailwindcss/vite": "^4.0.0",
-  "tailwindcss": "^4.0.0"
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
 }
-
