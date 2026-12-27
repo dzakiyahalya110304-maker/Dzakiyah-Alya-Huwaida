@@ -268,7 +268,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
     {
       id: 'proof-stata',
       badge: '02 · Stata 17',
@@ -292,7 +291,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
     {
       id: 'proof-googlesites',
       badge: '03 · Google Sites',
@@ -316,7 +314,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
     {
       id: 'proof-eviews',
       badge: '04 · EViews 13',
@@ -340,7 +337,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
     {
       id: 'proof-arcgis',
       badge: '05 · ArcGIS',
@@ -364,7 +360,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
     {
       id: 'proof-powerbi',
       badge: '06 · Power BI',
@@ -388,7 +383,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
     {
       id: 'proof-spss',
       badge: '07 · SPSS',
