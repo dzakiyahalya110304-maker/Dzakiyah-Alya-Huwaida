@@ -419,7 +419,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Stata 17',
         'IBM SPSS Statistics 20',
         'EViews 13',
-        'Power BI
+        'Power BI',
         'Pembersihan Data',
         'Analisis Data',
         'Analisis Regresi',
