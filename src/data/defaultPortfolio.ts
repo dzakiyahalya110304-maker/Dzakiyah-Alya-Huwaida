@@ -379,7 +379,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       tools: ['Microsoft Power BI', 'Data Visualization', 'Dashboard'],
       imageUrl: `${import.meta.env.BASE_URL}assets/dzakiyah/power_bi.webp`,
       imageFit: 'contain',
-      fallbackKind: 'spss',
+      fallbackKind: 'power_bi',
       fileHint: 'Tangkapan layar dashboard penjualan menggunakan Microsoft Power BI.',
       liveUrl: '',
       featured: false,
