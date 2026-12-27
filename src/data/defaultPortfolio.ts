@@ -370,8 +370,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       summary:
         'Menyajikan data penjualan dalam dashboard interaktif menggunakan Microsoft Power BI untuk memudahkan pemantauan dan analisis kinerja penjualan.',
       description:
-        'Dashboard ini menampilkan analisis penjualan menggunakan Power BI yang mencakup total penjualan sebesar 367 ribu, kuantitas produk terjual sebanyak 132 unit, keuntungan sebesar 34 ribu, serta persentase keuntungan sebesar 10%. Dashboard dilengkapi dengan visualisasi tren penjualan dan keuntungan bulanan, penjualan berdasarkan produk dan kategori, serta penjualan harian. Tersedia fitur filter berdasarkan tahun, bulan, jenis penjualan, dan metode pembayaran untuk memudahkan pengguna dalam memantau, membandingkan, dan menganalisis kinerja penjualan secara interaktif.',
-      bullets: [
+        'escription:
+  'Dashboard ini menampilkan analisis penjualan menggunakan Power BI yang mencakup total penjualan sebesar 367 ribu, kuantitas produk terjual sebanyak 132 unit, keuntungan sebesar 34 ribu, serta persentase keuntung sebesar 10%.',
+  'Dashboard dilengkapi dengan visualisasi tren penjualan dan keuntungan bulanan, penjualan berdasarkan produk dan kategori, serta penjualan harian. Tersedia fitur filter berdasarkan tahun, bulan, jenis penjualan, dan metode pembayaran untuk memudahkan pengguna dalam memantau, membandingkan, dan menganalisis kinerja penjualan secara interaktif.',
         'Menyajikan informasi penjualan melalui visualisasi data.',
         'Menggunakan elemen dashboard untuk mempermudah pemantauan indikator penjualan.',
         'Mendukung pemahaman data dan pengambilan keputusan berdasarkan informasi yang disajikan.',
@@ -420,6 +421,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Stata 17',
         'IBM SPSS Statistics 20',
         'EViews 13',
+        'Power BI
         'Pembersihan Data',
         'Analisis Data',
         'Analisis Regresi',
