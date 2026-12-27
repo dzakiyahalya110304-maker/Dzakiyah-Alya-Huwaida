@@ -365,7 +365,29 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-
+    {
+      id: 'proof-powerbi',
+      badge: '06 · Power BI',
+      title: 'Dashboard Penjualan Menggunakan Power BI',
+      category: 'Visualisasi Data',
+      year: '2026',
+      summary:
+        'Menyajikan data penjualan dalam dashboard interaktif menggunakan Microsoft Power BI untuk memudahkan pemantauan dan analisis kinerja penjualan.',
+      description:
+        'Mengolah dan menyajikan data penjualan melalui visualisasi interaktif menggunakan Microsoft Power BI. Dashboard dirancang untuk membantu pengguna memahami informasi penjualan dan mengidentifikasi pola berdasarkan indikator yang tersedia.',
+      bullets: [
+        'Menyajikan informasi penjualan melalui visualisasi data.',
+        'Menggunakan elemen dashboard untuk mempermudah pemantauan indikator penjualan.',
+        'Mendukung pemahaman data dan pengambilan keputusan berdasarkan informasi yang disajikan.',
+      ],
+      tools: ['Microsoft Power BI', 'Data Visualization', 'Dashboard'],
+      imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/powerbi.jpg`,
+      imageFit: 'contain',
+      fallbackKind: 'spss',
+      fileHint: 'Tangkapan layar dashboard penjualan menggunakan Microsoft Power BI.',
+      liveUrl: '',
+      featured: false,
+    },
     {
       id: 'proof-spss',
       badge: '06 · SPSS',
@@ -423,7 +445,6 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Microsoft Excel & Spreadsheet',
         'Microsoft Office & Google Docs',
       ],
-    },
     {
       id: 'sg-3',
       title: 'Kompetensi Profesional & Interpersonal',
@@ -437,9 +458,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Ketelitian',
         'Disiplin & Manajemen Waktu',
         'Kemauan untuk Belajar',
-      ],
     },
-  ],
 
   skillHighlight: {
     badge: '',
