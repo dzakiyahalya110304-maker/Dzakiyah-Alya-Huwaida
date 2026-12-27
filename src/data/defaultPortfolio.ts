@@ -1,4 +1,3 @@
-
 import { AccentColorKey, PortfolioData } from '../types/portfolio';
 
 export const ACCENT_PALETTES: Record<
@@ -261,7 +260,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Menggunakan GROUP BY A.pizza_name untuk menghasilkan satu total agregasi per jenis pizza.',
         'The Classic Deluxe Pizza menempati peringkat pertama dengan 2.453 unit, diikuti Barbecue Chicken (2.432) dan Hawaiian (2.422).',
       ],
-          tools: ['BigQuery', 'SQL', 'Persiapan Data'],
+      tools: ['BigQuery', 'SQL', 'Persiapan Data'],
       imageUrl: `${import.meta.env.BASE_URL}assets/dzakiyah/bigquery-proof.webp`,
       imageFit: 'contain',
       fallbackKind: 'bigquery',
@@ -358,13 +357,14 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Menunjukkan sebaran intensitas curah hujan yang lebih tinggi di bagian barat serta timur laut dan cenderung rendah di wilayah selatan.',
       ],
       tools: ['ArcGIS', 'Pemetaan Tematik', 'Analisis Spasial'],
-       imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/PETA_CURAH_HUJAN_MALANG_2025_e741d716.jpg`,
+      imageUrl: `${import.meta.env.BASE_URL}assets/aistudio/PETA_CURAH_HUJAN_MALANG_2025_e741d716.jpg`,
       imageFit: 'contain',
       fallbackKind: 'arcgis',
       fileHint: 'Peta Curah Hujan Malang Tahun 2025 hasil olahan ArcGIS pada skala 1:89.401.',
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-powerbi',
       badge: '06 · Power BI',
@@ -388,9 +388,10 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
+
     {
       id: 'proof-spss',
-      badge: '06 · SPSS',
+      badge: '07 · SPSS',
       title: 'Analisis Regresi Linear Berganda Harga Saham Menggunakan SPSS',
       category: 'Statistik & SPSS',
       year: '2025',
@@ -445,6 +446,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Microsoft Excel & Spreadsheet',
         'Microsoft Office & Google Docs',
       ],
+    },
     {
       id: 'sg-3',
       title: 'Kompetensi Profesional & Interpersonal',
@@ -458,7 +460,9 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         'Ketelitian',
         'Disiplin & Manajemen Waktu',
         'Kemauan untuk Belajar',
+      ],
     },
+  ],
 
   skillHighlight: {
     badge: '',
