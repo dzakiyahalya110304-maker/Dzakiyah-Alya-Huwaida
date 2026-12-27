@@ -53,30 +53,68 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
         : project,
     );
   }
+  const arcgisDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
+    (p) => p.id === 'proof-arcgis'
+  );
 
-  const arcgisDefault = DEFAULT_PORTFOLIO_DATA.projects.find((p) => p.id === 'proof-arcgis');
   if (arcgisDefault && !mergedProjects.some((p) => p.id === 'proof-arcgis')) {
     let dismissed = false;
+
     try {
-      dismissed = localStorage.getItem('dzakiyah_dismissed_arcgis_v1') === '1';
+      dismissed =
+        localStorage.getItem('dzakiyah_dismissed_arcgis_v1') === '1';
     } catch {
       dismissed = false;
     }
+
     if (!dismissed) {
       mergedProjects = [...mergedProjects, arcgisDefault];
     }
   }
 
-  const spssDefault = DEFAULT_PORTFOLIO_DATA.projects.find((p) => p.id === 'proof-spss');
+  const powerbiDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
+    (p) => p.id === 'proof-powerbi'
+  );
+
+  if (
+    powerbiDefault &&
+    !mergedProjects.some((p) => p.id === 'proof-powerbi')
+  ) {
+    const arcgisIdx = mergedProjects.findIndex(
+      (p) => p.id === 'proof-arcgis'
+    );
+
+    if (arcgisIdx >= 0) {
+      mergedProjects = [
+        ...mergedProjects.slice(0, arcgisIdx + 1),
+        powerbiDefault,
+        ...mergedProjects.slice(arcgisIdx + 1),
+      ];
+    } else {
+      mergedProjects = [...mergedProjects, powerbiDefault];
+    }
+  }
+
+  // Tambahkan SPSS jika belum tersedia
+  const spssDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
+    (p) => p.id === 'proof-spss'
+  );
+
   if (spssDefault && !mergedProjects.some((p) => p.id === 'proof-spss')) {
     let dismissed = false;
+
     try {
-      dismissed = localStorage.getItem('dzakiyah_dismissed_spss_v1') === '1';
+      dismissed =
+        localStorage.getItem('dzakiyah_dismissed_spss_v1') === '1';
     } catch {
       dismissed = false;
     }
+
     if (!dismissed) {
-      const arcgisIdx = mergedProjects.findIndex((p) => p.id === 'proof-arcgis');
+      const arcgisIdx = mergedProjects.findIndex(
+        (p) => p.id === 'proof-arcgis'
+      );
+
       if (arcgisIdx >= 0) {
         mergedProjects = [
           ...mergedProjects.slice(0, arcgisIdx + 1),
@@ -88,6 +126,7 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
       }
     }
   }
+  
 
   let mergedSkillGroups = Array.isArray(candidate.skillGroups)
     ? candidate.skillGroups
