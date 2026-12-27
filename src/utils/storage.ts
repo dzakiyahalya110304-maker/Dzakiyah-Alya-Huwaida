@@ -1,3 +1,4 @@
+
 import { DEFAULT_PORTFOLIO_DATA } from '../data/defaultPortfolio';
 import { PortfolioData } from '../types/portfolio';
 
@@ -29,14 +30,17 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
   if (mergedProfile.headline === OLD_DEFAULT_HEADLINE) {
     mergedProfile.headline = DEFAULT_PORTFOLIO_DATA.profile.headline;
   }
+
   if (mergedProfile.bio === OLD_DEFAULT_BIO) {
     mergedProfile.bio = DEFAULT_PORTFOLIO_DATA.profile.bio;
   }
+
   if (mergedProfile.aboutParagraphs[0] === OLD_DEFAULT_ABOUT_P0) {
     const nextParagraphs = [...mergedProfile.aboutParagraphs];
     nextParagraphs[0] = DEFAULT_PORTFOLIO_DATA.profile.aboutParagraphs[0];
     mergedProfile.aboutParagraphs = nextParagraphs;
   }
+
   if (!mergedProfile.heroKicker) {
     mergedProfile.heroKicker = DEFAULT_PORTFOLIO_DATA.profile.heroKicker;
   }
@@ -45,19 +49,28 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
     ? candidate.projects
     : DEFAULT_PORTFOLIO_DATA.projects;
 
-  const eviewsDefault = DEFAULT_PORTFOLIO_DATA.projects.find((p) => p.id === 'proof-eviews');
+  // Memperbaiki gambar EViews jika belum tersedia di data tersimpan.
+  const eviewsDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
+    (p) => p.id === 'proof-eviews'
+  );
+
   if (eviewsDefault) {
     mergedProjects = mergedProjects.map((project) =>
       project.id === 'proof-eviews' && !project.imageUrl
         ? { ...project, imageUrl: eviewsDefault.imageUrl }
-        : project,
+        : project
     );
   }
+
+  // Menambahkan ArcGIS jika belum tersedia.
   const arcgisDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
     (p) => p.id === 'proof-arcgis'
   );
 
-  if (arcgisDefault && !mergedProjects.some((p) => p.id === 'proof-arcgis')) {
+  if (
+    arcgisDefault &&
+    !mergedProjects.some((p) => p.id === 'proof-arcgis')
+  ) {
     let dismissed = false;
 
     try {
@@ -72,6 +85,7 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
     }
   }
 
+  // MENAMBAHKAN POWER BI JIKA BELUM ADA DI DATA TERSIMPAN.
   const powerbiDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
     (p) => p.id === 'proof-powerbi'
   );
@@ -80,27 +94,41 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
     powerbiDefault &&
     !mergedProjects.some((p) => p.id === 'proof-powerbi')
   ) {
-    const arcgisIdx = mergedProjects.findIndex(
-      (p) => p.id === 'proof-arcgis'
-    );
+    let dismissed = false;
 
-    if (arcgisIdx >= 0) {
-      mergedProjects = [
-        ...mergedProjects.slice(0, arcgisIdx + 1),
-        powerbiDefault,
-        ...mergedProjects.slice(arcgisIdx + 1),
-      ];
-    } else {
-      mergedProjects = [...mergedProjects, powerbiDefault];
+    try {
+      dismissed =
+        localStorage.getItem('dzakiyah_dismissed_powerbi_v1') === '1';
+    } catch {
+      dismissed = false;
+    }
+
+    if (!dismissed) {
+      const arcgisIdx = mergedProjects.findIndex(
+        (p) => p.id === 'proof-arcgis'
+      );
+
+      if (arcgisIdx >= 0) {
+        mergedProjects = [
+          ...mergedProjects.slice(0, arcgisIdx + 1),
+          powerbiDefault,
+          ...mergedProjects.slice(arcgisIdx + 1),
+        ];
+      } else {
+        mergedProjects = [...mergedProjects, powerbiDefault];
+      }
     }
   }
 
-  // Tambahkan SPSS jika belum tersedia
+  // Menambahkan SPSS jika belum tersedia.
   const spssDefault = DEFAULT_PORTFOLIO_DATA.projects.find(
     (p) => p.id === 'proof-spss'
   );
 
-  if (spssDefault && !mergedProjects.some((p) => p.id === 'proof-spss')) {
+  if (
+    spssDefault &&
+    !mergedProjects.some((p) => p.id === 'proof-spss')
+  ) {
     let dismissed = false;
 
     try {
@@ -126,24 +154,29 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
       }
     }
   }
-  
 
   let mergedSkillGroups = Array.isArray(candidate.skillGroups)
     ? candidate.skillGroups
     : DEFAULT_PORTFOLIO_DATA.skillGroups;
 
   const sg1 = mergedSkillGroups.find((g) => g.id === 'sg-1');
+
   if (sg1 && !sg1.items.includes('Analisis Data')) {
     let dismissed = false;
+
     try {
-      dismissed = localStorage.getItem('dzakiyah_dismissed_analisis_data_v1') === '1';
+      dismissed =
+        localStorage.getItem('dzakiyah_dismissed_analisis_data_v1') === '1';
     } catch {
       dismissed = false;
     }
+
     if (!dismissed) {
       mergedSkillGroups = mergedSkillGroups.map((g) => {
         if (g.id !== 'sg-1') return g;
+
         const cleanIdx = g.items.indexOf('Pembersihan Data');
+
         if (cleanIdx >= 0) {
           return {
             ...g,
@@ -154,6 +187,7 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
             ],
           };
         }
+
         return { ...g, items: [...g.items, 'Analisis Data'] };
       });
     }
@@ -165,47 +199,77 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
     'Penerapan Analisis Data',
     'Komunikasi Data & Pengantar Analisis Lanjutan',
   ];
+
   const sg1After = mergedSkillGroups.find((g) => g.id === 'sg-1');
-  if (sg1After && FDA_SKILLS.some((skill) => !sg1After.items.includes(skill))) {
+
+  if (
+    sg1After &&
+    FDA_SKILLS.some((skill) => !sg1After.items.includes(skill))
+  ) {
     let dismissed = false;
+
     try {
-      dismissed = localStorage.getItem('dzakiyah_dismissed_sg1_fda_v1') === '1';
+      dismissed =
+        localStorage.getItem('dzakiyah_dismissed_sg1_fda_v1') === '1';
     } catch {
       dismissed = false;
     }
+
     if (!dismissed) {
       mergedSkillGroups = mergedSkillGroups.map((g) => {
         if (g.id !== 'sg-1') return g;
-        const missing = FDA_SKILLS.filter((skill) => !g.items.includes(skill));
-        return missing.length > 0 ? { ...g, items: [...g.items, ...missing] } : g;
+
+        const missing = FDA_SKILLS.filter(
+          (skill) => !g.items.includes(skill)
+        );
+
+        return missing.length > 0
+          ? { ...g, items: [...g.items, ...missing] }
+          : g;
       });
     }
   }
 
   const sg2 = mergedSkillGroups.find((g) => g.id === 'sg-2');
+
   if (sg2 && sg2.items.includes('CorelDRAW')) {
     let readded = false;
+
     try {
-      readded = localStorage.getItem('dzakiyah_readded_coreldraw_v1') === '1';
+      readded =
+        localStorage.getItem('dzakiyah_readded_coreldraw_v1') === '1';
     } catch {
       readded = false;
     }
+
     if (!readded) {
       mergedSkillGroups = mergedSkillGroups.map((g) =>
-        g.id === 'sg-2' ? { ...g, items: g.items.filter((item) => item !== 'CorelDRAW') } : g
+        g.id === 'sg-2'
+          ? {
+              ...g,
+              items: g.items.filter((item) => item !== 'CorelDRAW'),
+            }
+          : g
       );
     }
   }
 
   let mergedSkillHighlight = candidate.skillHighlight
-    ? { ...DEFAULT_PORTFOLIO_DATA.skillHighlight, ...candidate.skillHighlight }
+    ? {
+        ...DEFAULT_PORTFOLIO_DATA.skillHighlight,
+        ...candidate.skillHighlight,
+      }
     : DEFAULT_PORTFOLIO_DATA.skillHighlight;
 
   if (
     mergedSkillHighlight.badge === 'Stata 17 · Sorotan Teknis' &&
     mergedSkillHighlight.title === 'Analisis Regresi Data Panel'
   ) {
-    mergedSkillHighlight = { badge: '', title: '', description: '' };
+    mergedSkillHighlight = {
+      badge: '',
+      title: '',
+      description: '',
+    };
   }
 
   let mergedCertifications = Array.isArray(candidate.certifications)
@@ -214,19 +278,26 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
 
   if (mergedCertifications.some((c) => c.id === 'cert-4')) {
     let readded = false;
+
     try {
-      readded = localStorage.getItem('dzakiyah_readded_cert4_v1') === '1';
+      readded =
+        localStorage.getItem('dzakiyah_readded_cert4_v1') === '1';
     } catch {
       readded = false;
     }
+
     if (!readded) {
-      mergedCertifications = mergedCertifications.filter((c) => c.id !== 'cert-4');
+      mergedCertifications = mergedCertifications.filter(
+        (c) => c.id !== 'cert-4'
+      );
     }
   }
 
   return {
     profile: mergedProfile,
-    stats: Array.isArray(candidate.stats) ? candidate.stats : DEFAULT_PORTFOLIO_DATA.stats,
+    stats: Array.isArray(candidate.stats)
+      ? candidate.stats
+      : DEFAULT_PORTFOLIO_DATA.stats,
     education: Array.isArray(candidate.education)
       ? candidate.education
       : DEFAULT_PORTFOLIO_DATA.education,
@@ -234,7 +305,9 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
       ? candidate.experiences
       : DEFAULT_PORTFOLIO_DATA.experiences,
     projects: mergedProjects,
-    gallery: Array.isArray(candidate.gallery) ? candidate.gallery : DEFAULT_PORTFOLIO_DATA.gallery,
+    gallery: Array.isArray(candidate.gallery)
+      ? candidate.gallery
+      : DEFAULT_PORTFOLIO_DATA.gallery,
     skillGroups: mergedSkillGroups,
     skillHighlight: mergedSkillHighlight,
     certifications: mergedCertifications,
@@ -248,11 +321,15 @@ function mergeWithDefaults(candidate: Partial<PortfolioData>): PortfolioData {
 export function loadPortfolioData(): PortfolioData {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
+
     if (!raw) return DEFAULT_PORTFOLIO_DATA;
+
     const parsed = JSON.parse(raw) as Partial<PortfolioData>;
+
     if (!parsed || !parsed.profile || !Array.isArray(parsed.projects)) {
       return DEFAULT_PORTFOLIO_DATA;
     }
+
     return mergeWithDefaults(parsed);
   } catch {
     return DEFAULT_PORTFOLIO_DATA;
@@ -265,13 +342,17 @@ function openDb(): Promise<IDBDatabase> {
       reject(new Error('IndexedDB unavailable'));
       return;
     }
+
     const req = indexedDB.open(IDB_NAME, 1);
+
     req.onupgradeneeded = () => {
       const db = req.result;
+
       if (!db.objectStoreNames.contains(IDB_STORE)) {
         db.createObjectStore(IDB_STORE);
       }
     };
+
     req.onsuccess = () => resolve(req.result);
     req.onerror = () => reject(req.error);
   });
@@ -280,17 +361,22 @@ function openDb(): Promise<IDBDatabase> {
 export async function loadPortfolioFromIndexedDb(): Promise<PortfolioData | null> {
   try {
     const db = await openDb();
+
     return await new Promise((resolve) => {
       const tx = db.transaction(IDB_STORE, 'readonly');
       const store = tx.objectStore(IDB_STORE);
       const req = store.get(IDB_KEY);
+
       req.onsuccess = () => {
         if (req.result && typeof req.result === 'object') {
-          resolve(mergeWithDefaults(req.result as Partial<PortfolioData>));
+          resolve(
+            mergeWithDefaults(req.result as Partial<PortfolioData>)
+          );
         } else {
           resolve(null);
         }
       };
+
       req.onerror = () => resolve(null);
     });
   } catch {
@@ -298,48 +384,71 @@ export async function loadPortfolioFromIndexedDb(): Promise<PortfolioData | null
   }
 }
 
-export async function savePortfolioData(data: PortfolioData): Promise<boolean> {
+export async function savePortfolioData(
+  data: PortfolioData
+): Promise<boolean> {
   let savedLocal = false;
+
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
     if (data.projects.some((p) => p.id === 'proof-arcgis')) {
       localStorage.removeItem('dzakiyah_dismissed_arcgis_v1');
     } else {
       localStorage.setItem('dzakiyah_dismissed_arcgis_v1', '1');
     }
+
+    // Simpan status keberadaan proyek Power BI.
+    if (data.projects.some((p) => p.id === 'proof-powerbi')) {
+      localStorage.removeItem('dzakiyah_dismissed_powerbi_v1');
+    } else {
+      localStorage.setItem('dzakiyah_dismissed_powerbi_v1', '1');
+    }
+
     if (data.projects.some((p) => p.id === 'proof-spss')) {
       localStorage.removeItem('dzakiyah_dismissed_spss_v1');
     } else {
       localStorage.setItem('dzakiyah_dismissed_spss_v1', '1');
     }
+
     const savedSg1 = data.skillGroups.find((g) => g.id === 'sg-1');
+
     if (!savedSg1 || savedSg1.items.includes('Analisis Data')) {
       localStorage.removeItem('dzakiyah_dismissed_analisis_data_v1');
     } else {
       localStorage.setItem('dzakiyah_dismissed_analisis_data_v1', '1');
     }
+
     const fdaSkills = [
       'Pengantar Fundamental Analisis Data',
       'Persiapan Data',
       'Penerapan Analisis Data',
       'Komunikasi Data & Pengantar Analisis Lanjutan',
     ];
-    if (!savedSg1 || fdaSkills.every((skill) => savedSg1.items.includes(skill))) {
+
+    if (
+      !savedSg1 ||
+      fdaSkills.every((skill) => savedSg1.items.includes(skill))
+    ) {
       localStorage.removeItem('dzakiyah_dismissed_sg1_fda_v1');
     } else {
       localStorage.setItem('dzakiyah_dismissed_sg1_fda_v1', '1');
     }
+
     const savedSg2 = data.skillGroups.find((g) => g.id === 'sg-2');
+
     if (savedSg2 && savedSg2.items.includes('CorelDRAW')) {
       localStorage.setItem('dzakiyah_readded_coreldraw_v1', '1');
     } else {
       localStorage.removeItem('dzakiyah_readded_coreldraw_v1');
     }
+
     if (data.certifications.some((c) => c.id === 'cert-4')) {
       localStorage.setItem('dzakiyah_readded_cert4_v1', '1');
     } else {
       localStorage.removeItem('dzakiyah_readded_cert4_v1');
     }
+
     savedLocal = true;
   } catch {
     savedLocal = false;
@@ -347,13 +456,16 @@ export async function savePortfolioData(data: PortfolioData): Promise<boolean> {
 
   try {
     const db = await openDb();
+
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(IDB_STORE, 'readwrite');
       const store = tx.objectStore(IDB_STORE);
       const req = store.put(data, IDB_KEY);
+
       req.onsuccess = () => resolve();
       req.onerror = () => reject(req.error);
     });
+
     return true;
   } catch {
     return savedLocal;
@@ -364,6 +476,7 @@ export async function resetPortfolioStorage(): Promise<PortfolioData> {
   try {
     localStorage.removeItem(STORAGE_KEY);
     localStorage.removeItem('dzakiyah_dismissed_arcgis_v1');
+    localStorage.removeItem('dzakiyah_dismissed_powerbi_v1');
     localStorage.removeItem('dzakiyah_dismissed_spss_v1');
     localStorage.removeItem('dzakiyah_dismissed_analisis_data_v1');
     localStorage.removeItem('dzakiyah_dismissed_sg1_fda_v1');
@@ -372,8 +485,10 @@ export async function resetPortfolioStorage(): Promise<PortfolioData> {
   } catch {
     // ignore storage errors
   }
+
   try {
     const db = await openDb();
+
     await new Promise<void>((resolve) => {
       const tx = db.transaction(IDB_STORE, 'readwrite');
       tx.objectStore(IDB_STORE).delete(IDB_KEY);
@@ -383,30 +498,46 @@ export async function resetPortfolioStorage(): Promise<PortfolioData> {
   } catch {
     // ignore
   }
+
   return DEFAULT_PORTFOLIO_DATA;
 }
 
 export function exportPortfolioJson(data: PortfolioData): void {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify(data, null, 2)], {
+    type: 'application/json',
+  });
+
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement('a');
+
   const slug = (data.profile.fullName || data.profile.brandName || 'portofolio')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/(^-|-$)/g, '');
+
   anchor.href = url;
   anchor.download = `${slug || 'portofolio'}-data.json`;
+
   document.body.appendChild(anchor);
   anchor.click();
   document.body.removeChild(anchor);
+
   URL.revokeObjectURL(url);
 }
 
-export function validateImportedPortfolio(raw: unknown): PortfolioData | null {
+export function validateImportedPortfolio(
+  raw: unknown
+): PortfolioData | null {
   if (!raw || typeof raw !== 'object') return null;
+
   const candidate = raw as Partial<PortfolioData>;
-  if (!candidate.profile || typeof candidate.profile.fullName !== 'string') return null;
+
+  if (!candidate.profile || typeof candidate.profile.fullName !== 'string') {
+    return null;
+  }
+
   if (!Array.isArray(candidate.projects)) return null;
+
   return mergeWithDefaults(candidate);
 }
 
@@ -414,35 +545,56 @@ export function validateImportedPortfolio(raw: unknown): PortfolioData | null {
  * Mengompres dan menyesuaikan resolusi gambar unggahan menjadi Data URL WebP/JPEG
  * agar tajam untuk tangkapan layar data maupun foto potret.
  */
-export function compressImageFile(file: File, maxDimension = 1600): Promise<string> {
+export function compressImageFile(
+  file: File,
+  maxDimension = 1600
+): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onerror = () => reject(new Error('Gagal membaca berkas gambar.'));
+
+    reader.onerror = () =>
+      reject(new Error('Gagal membaca berkas gambar.'));
+
     reader.onload = () => {
       const img = new Image();
-      img.onerror = () => reject(new Error('Format gambar tidak valid.'));
+
+      img.onerror = () =>
+        reject(new Error('Format gambar tidak valid.'));
+
       img.onload = () => {
-        const scale = Math.min(1, maxDimension / Math.max(img.width, img.height));
+        const scale = Math.min(
+          1,
+          maxDimension / Math.max(img.width, img.height)
+        );
+
         const width = Math.max(1, Math.round(img.width * scale));
         const height = Math.max(1, Math.round(img.height * scale));
+
         const canvas = document.createElement('canvas');
         canvas.width = width;
         canvas.height = height;
+
         const ctx = canvas.getContext('2d');
+
         if (!ctx) {
           resolve(String(reader.result));
           return;
         }
+
         ctx.drawImage(img, 0, 0, width, height);
+
         const webpUrl = canvas.toDataURL('image/webp', 0.86);
+
         if (webpUrl.startsWith('data:image/webp')) {
           resolve(webpUrl);
         } else {
           resolve(canvas.toDataURL('image/jpeg', 0.85));
         }
       };
+
       img.src = String(reader.result);
     };
+
     reader.readAsDataURL(file);
   });
 }
