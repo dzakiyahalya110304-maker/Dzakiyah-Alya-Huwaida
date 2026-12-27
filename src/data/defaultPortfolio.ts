@@ -360,30 +360,28 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
-    
-    {
-      id: 'proof-powerbi',
-      badge: '06 · Power BI',
-      title: 'Dashboard Penjualan Menggunakan Power BI',
-      category: 'Visualisasi Data',
-      year: '2026',
-      summary:
-        'Menyajikan data penjualan dalam dashboard interaktif menggunakan Microsoft Power BI untuk memudahkan pemantauan dan analisis kinerja penjualan.',
-      description:
-        'escription:
-  'Dashboard ini menampilkan analisis penjualan menggunakan Power BI yang mencakup total penjualan sebesar 367 ribu, kuantitas produk terjual sebanyak 132 unit, keuntungan sebesar 34 ribu, serta persentase keuntung sebesar 10%.',
-  'Dashboard dilengkapi dengan visualisasi tren penjualan dan keuntungan bulanan, penjualan berdasarkan produk dan kategori, serta penjualan harian. Tersedia fitur filter berdasarkan tahun, bulan, jenis penjualan, dan metode pembayaran untuk memudahkan pengguna dalam memantau, membandingkan, dan menganalisis kinerja penjualan secara interaktif.',
-        'Menyajikan informasi penjualan melalui visualisasi data.',
-        'Menggunakan elemen dashboard untuk mempermudah pemantauan indikator penjualan.',
-        'Mendukung pemahaman data dan pengambilan keputusan berdasarkan informasi yang disajikan.',
-      ],
-      tools: ['Microsoft Power BI', 'Data Visualization', 'Dashboard'],
-      imageUrl: `${import.meta.env.BASE_URL}assets/dzakiyah/power_bi.webp`,
-      imageFit: 'contain',
-      fallbackKind: 'power_bi',
-      fileHint: 'Tangkapan layar dashboard penjualan menggunakan Microsoft Power BI.',
-      liveUrl: '',
-      featured: false,
+{
+  id: 'proof-powerbi',
+  badge: '06 · Power BI',
+  title: 'Dashboard Penjualan Menggunakan Power BI',
+  category: 'Visualisasi Data',
+  year: '2026',
+  summary:
+    'Menyajikan data penjualan dalam dashboard interaktif menggunakan Microsoft Power BI untuk memudahkan pemantauan dan analisis kinerja penjualan.',
+  description:
+    'Dashboard ini menampilkan analisis penjualan menggunakan Power BI yang mencakup total penjualan sebesar 367 ribu, kuantitas produk terjual sebanyak 132 unit, keuntungan sebesar 34 ribu, serta persentase keuntungan sebesar 10%. Dashboard dilengkapi dengan visualisasi tren penjualan dan keuntungan bulanan, penjualan berdasarkan produk dan kategori, serta penjualan harian.',
+  bullets: [
+    'Menyajikan informasi penjualan melalui visualisasi data.',
+    'Menggunakan elemen dashboard untuk mempermudah pemantauan indikator penjualan.',
+    'Mendukung pemahaman data dan pengambilan keputusan berdasarkan informasi yang disajikan.',
+  ],
+  tools: ['Microsoft Power BI', 'Data Visualization', 'Dashboard'],
+  imageUrl: `${import.meta.env.BASE_URL}assets/dzakiyah/power_bi.webp`,
+  imageFit: 'contain',
+  fallbackKind: 'power_bi',
+  fileHint: 'Tangkapan layar dashboard penjualan menggunakan Microsoft Power BI.',
+  liveUrl: '',
+  featured: false,
     },
     {
       id: 'proof-spss',
