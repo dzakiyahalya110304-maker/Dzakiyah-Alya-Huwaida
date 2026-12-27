@@ -71,6 +71,7 @@ export type FallbackKind =
   | 'eviews'
   | 'arcgis'
   | 'spss'
+  | 'powerbi'
   | 'generic';
 
 export interface ProjectItem {
