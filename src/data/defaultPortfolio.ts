@@ -360,6 +360,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       liveUrl: '',
       featured: false,
     },
+    
     {
       id: 'proof-powerbi',
       badge: '06 · Power BI',
@@ -369,8 +370,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       summary:
         'Menyajikan data penjualan dalam dashboard interaktif menggunakan Microsoft Power BI untuk memudahkan pemantauan dan analisis kinerja penjualan.',
       description:
-        'Dashboard ini menampilkan analisis penjualan menggunakan Power BI yang mencakup total penjualan sebesar 367 ribu, kuantitas produk terjual sebanyak 132 unit, keuntungan sebesar 34 ribu, serta persentase keuntungan sebesar 10%.',
-        'Dashboard dilengkapi dengan visualisasi tren penjualan dan keuntungan bulanan, penjualan berdasarkan produk dan kategori, serta penjualan harian. Tersedia fitur filter berdasarkan tahun, bulan, jenis penjualan, dan metode pembayaran untuk memudahkan pengguna dalam memantau, membandingkan, dan menganalisis kinerja penjualan secara interaktif.',
+        'Dashboard ini menampilkan analisis penjualan menggunakan Power BI yang mencakup total penjualan sebesar 367 ribu, kuantitas produk terjual sebanyak 132 unit, keuntungan sebesar 34 ribu, serta persentase keuntungan sebesar 10%. Dashboard dilengkapi dengan visualisasi tren penjualan dan keuntungan bulanan, penjualan berdasarkan produk dan kategori, serta penjualan harian. Tersedia fitur filter berdasarkan tahun, bulan, jenis penjualan, dan metode pembayaran untuk memudahkan pengguna dalam memantau, membandingkan, dan menganalisis kinerja penjualan secara interaktif.',
       bullets: [
         'Menyajikan informasi penjualan melalui visualisasi data.',
         'Menggunakan elemen dashboard untuk mempermudah pemantauan indikator penjualan.',
